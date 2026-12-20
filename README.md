@@ -1,0 +1,57 @@
+# 🏆 Competitive Programming
+
+My solutions to competitive programming problems, plus a log of what I learnt from each one.
+
+![Codeforces](https://img.shields.io/badge/Codeforces-KrishSethi-1F8ACB?logo=codeforces&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Solved](https://img.shields.io/badge/problems%20solved-2-brightgreen)
+
+**Codeforces profile:** [KrishSethi](https://codeforces.com/profile/KrishSethi)
+
+---
+
+## 📊 Progress
+
+| # | Problem | Contest | Key idea | Solution | Verdict |
+|:-:|:--|:--|:--|:-:|:-:|
+| 1 | [A. Square?](https://codeforces.com/contest/2167/problem/A) | Round 1062 (Div. 4) | All four sticks must be equal | [Square.py](Round%201062%20div.%204/Square.py) | ✅ Accepted |
+| 2 | [B. Your Name](https://codeforces.com/contest/2167/problem/B) | Round 1062 (Div. 4) | Anagram check with `sorted()` | [yourname.py](Round%201062%20div.%204/yourname.py) | ✅ Accepted |
+
+📚 **What I learnt from each problem is in the [Learning Log](LEARNINGS.md).**
+
+---
+
+## 📁 How this repo is organised
+
+```
+Comp Programing/
+├── README.md          ← you are here
+├── LEARNINGS.md       ← notes and lessons from every problem
+└── Round 1062 div. 4/
+    ├── Square.py          ← solution to A
+    ├── inputsquare.txt    ← sample input for A
+    ├── yourname.py        ← solution to B
+    └── inputyourname.txt  ← sample input for B
+```
+
+Each contest gets its own folder. Inside it, every problem has a solution file and a text file with the sample input.
+
+---
+
+## 🧪 How I test a solution
+
+1. Copy the sample input from the problem page into an `input<problem>.txt` file.
+2. Run the solution with the file fed in as input:
+   ```bash
+   python3 Square.py < inputsquare.txt
+   ```
+3. Compare the output with the sample output on the problem page.
+4. Submit on Codeforces using **PyPy 3 (64bit)**.
+
+> The arrow points the way the data flows: `< file` feeds the file **into** the program. Never use `>`, which overwrites the file!
+
+---
+
+## 🛠️ Tools
+
+**Language:** Python 3  ·  **Editor:** VS Code  ·  **Sketching problems:** [Excalidraw](https://excalidraw.com)
