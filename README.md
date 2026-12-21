@@ -4,7 +4,7 @@ My solutions to competitive programming problems, plus a log of what I learnt fr
 
 ![Codeforces](https://img.shields.io/badge/Codeforces-KrishSethi-1F8ACB?logo=codeforces&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-![Solved](https://img.shields.io/badge/problems%20solved-2-brightgreen)
+![Solved](https://img.shields.io/badge/problems%20solved-3-brightgreen)
 
 **Codeforces profile:** [KrishSethi](https://codeforces.com/profile/KrishSethi)
 
@@ -16,6 +16,7 @@ My solutions to competitive programming problems, plus a log of what I learnt fr
 |:-:|:--|:--|:--|:-:|:-:|
 | 1 | [A. Square?](https://codeforces.com/contest/2167/problem/A) | Round 1062 (Div. 4) | All four sticks must be equal | [Square.py](Round%201062%20div.%204/Square.py) | ✅ Accepted |
 | 2 | [B. Your Name](https://codeforces.com/contest/2167/problem/B) | Round 1062 (Div. 4) | Anagram check with `sorted()` | [yourname.py](Round%201062%20div.%204/yourname.py) | ✅ Accepted |
+| 3 | [C. Isamatdin and His Magic Wand!](https://codeforces.com/contest/2167/problem/C) | Round 1062 (Div. 4) | Odd and even present → any order is reachable, so sort | [magicwand.py](Round%201062%20div.%204/magicwand.py) | ✅ Accepted |
 
 📚 **What I learnt from each problem is in the [Learning Log](LEARNINGS.md).**
 
@@ -31,10 +32,13 @@ Comp Programing/
     ├── Square.py          ← solution to A
     ├── inputsquare.txt    ← sample input for A
     ├── yourname.py        ← solution to B
-    └── inputyourname.txt  ← sample input for B
+    ├── inputyourname.txt  ← sample input for B
+    ├── magicwand.py       ← solution to C
+    ├── inputmagicwand.txt ← sample input for C
+    └── sketches/          ← my whiteboard drawings
 ```
 
-Each contest gets its own folder. Inside it, every problem has a solution file and a text file with the sample input.
+Each contest gets its own folder. Inside it, every problem has a solution file and a text file with the sample input, and my whiteboard sketches go in `sketches/`.
 
 ---
 
@@ -46,7 +50,8 @@ Each contest gets its own folder. Inside it, every problem has a solution file a
    python3 Square.py < inputsquare.txt
    ```
 3. Compare the output with the sample output on the problem page.
-4. Submit on Codeforces using **PyPy 3 (64bit)**.
+4. Save the file first (or turn on **File → Auto Save** in VS Code)!
+5. Submit on Codeforces using **PyPy 3 (64bit)**.
 
 > The arrow points the way the data flows: `< file` feeds the file **into** the program. Never use `>`, which overwrites the file!
 
