@@ -20,6 +20,9 @@ The patterns I've picked up that keep coming back:
 | Print a list on one line, space separated | `print(" ".join(map(str, a)))` | C. Magic Wand |
 | Check a list with flags and stop early | `for v in a: ... if found_a and found_b: break` | C. Magic Wand |
 | A function that answers yes or no | `def check(arr): ... return True/False`, then `if check(arr):` | C. Magic Wand |
+| GCD / HCF of two numbers | `import math` then `math.gcd(a, b)` | D. Array Problem |
+| Smallest result of a function over a list | `min(f(v) for v in a)` | D. Array Problem |
+| Experiment in code to find a pattern | a quick `while` loop that tries x = 2, 3, 4… | D. Array Problem |
 
 ---
 
@@ -113,6 +116,49 @@ The patterns I've picked up that keep coming back:
 - Ran the program before **saving** the file, so Python ran an empty file and printed nothing.
 
 **🎯 Takeaway:** When a rule limits what you can do, test it on a tiny example by hand. Once I saw the helper trick work on `4 3 2`, the whole problem turned into "can I sort or not?"
+
+---
+
+### D. Yet Another Array Problem ✅
+
+🔗 [Problem](https://codeforces.com/contest/2167/problem/D)  ·  📄 [My solution](Round%201062%20div.%204/array.py)  ·  🗓️ 22 Dec 2026  ·  🔢 First number theory problem
+
+**The problem in one line:** Find the smallest x ≥ 2 that shares no common factor (gcd = 1) with at least one number in the array.
+
+**💡 Key idea:**
+- "At least one" means I can handle **each number on its own** and take the **smallest** answer.
+- For one number `a`, the answer is the **smallest prime that does not divide `a`**. I found this by experimenting in code: 1 → 2, 10 → 3, 6 → 5, 30 → 7, 210 → 11.
+- It's always a prime, because if a composite like 4 were coprime to `a`, its prime factor 2 would be too, and 2 is smaller.
+- **The answer is never more than 53.** Multiplying 2 × 3 × 5 × … × 53 goes past 10^18, so no `a` in range can be divisible by all of those primes. That's also why the answer is **never −1**.
+
+**🔢 Finding the bound:**
+
+```
+product of primes up to 47  ≈ 6.1 × 10^17   (still ≤ 10^18)
+product of primes up to 53  ≈ 3.3 × 10^19   (> 10^18!)
+```
+
+So the code only ever needs to check 16 primes per number.
+
+<details>
+<summary>✏️ My whiteboard sketch</summary>
+<br>
+<img src="Round%201062%20div.%204/sketches/D_array_sketch.png" alt="Sketch for D. Yet Another Array Problem" width="550">
+</details>
+
+**🐍 Python I learnt:**
+- GCD is the same as HCF from school, and `math.gcd(a, b)` works it out.
+- Using code to **experiment**: a small loop that tries x = 2, 3, 4… showed me the pattern before I knew the maths.
+- `min(smallest_coprime(v) for v in a)` runs a function on every item and keeps the smallest result.
+- VS Code's Pylance warned that my function "might return None" because it had no `return` after the loop, so I added one with a comment explaining it's never reached.
+
+**🐞 Mistakes I made:**
+- First wrote the rule backwards ("smallest prime that **divides** `a`"). Checking it against my own table showed it was the opposite.
+- Looped over the parameter instead of over the `primes` list in my function.
+- Passed the **whole list** to a function that expects **one number** (`list % p` would crash).
+- Forgot the `n` line in each test case again, the same mistake as in C!
+
+**🎯 Takeaway:** When the maths isn't obvious, run small experiments and look for a pattern, then ask how big the answer can possibly get. Finding the bound of 53 turned a scary "up to 10^18" problem into checking 16 primes.
 
 ---
 
