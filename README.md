@@ -4,7 +4,7 @@ My solutions to competitive programming problems, plus a log of what I learnt fr
 
 ![Codeforces](https://img.shields.io/badge/Codeforces-KrishSethi-1F8ACB?logo=codeforces&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-![Solved](https://img.shields.io/badge/problems%20solved-4-brightgreen)
+![Solved](https://img.shields.io/badge/problems%20solved-5-brightgreen)
 
 **Codeforces profile:** [KrishSethi](https://codeforces.com/profile/KrishSethi)
 
@@ -18,6 +18,7 @@ My solutions to competitive programming problems, plus a log of what I learnt fr
 | 2 | [B. Your Name](https://codeforces.com/contest/2167/problem/B) | Round 1062 (Div. 4) | Anagram check with `sorted()` | [yourname.py](Round%201062%20div.%204/yourname.py) | ✅ Accepted |
 | 3 | [C. Isamatdin and His Magic Wand!](https://codeforces.com/contest/2167/problem/C) | Round 1062 (Div. 4) | Odd and even present → any order is reachable, so sort | [magicwand.py](Round%201062%20div.%204/magicwand.py) | ✅ Accepted |
 | 4 | [D. Yet Another Array Problem](https://codeforces.com/contest/2167/problem/D) | Round 1062 (Div. 4) | Smallest prime that doesn't divide some `a_i`; it's always ≤ 53 | [array.py](Round%201062%20div.%204/array.py) | ✅ Accepted |
+| 5 | [E. khba Loves to Sleep!](https://codeforces.com/contest/2167/problem/E) | Round 1062 (Div. 4) | Binary search on the answer: biggest distance that still fits k teleports | [khbasleep.py](Round%201062%20div.%204/khbasleep.py) | ✅ Accepted |
 
 📚 **What I learnt from each problem is in the [Learning Log](LEARNINGS.md).**
 
@@ -38,6 +39,8 @@ Comp Programing/
     ├── inputmagicwand.txt ← sample input for C
     ├── array.py           ← solution to D
     ├── inputarray.txt     ← sample input for D
+    ├── khbasleep.py       ← solution to E
+    ├── inputkhbasleep.txt ← sample input for E
     └── sketches/          ← my whiteboard drawings
 ```
 

@@ -23,6 +23,10 @@ The patterns I've picked up that keep coming back:
 | GCD / HCF of two numbers | `import math` then `math.gcd(a, b)` | D. Array Problem |
 | Smallest result of a function over a list | `min(f(v) for v in a)` | D. Array Problem |
 | Experiment in code to find a pattern | a quick `while` loop that tries x = 2, 3, 4… | D. Array Problem |
+| Binary search on the answer | `while lo <= hi:` → `mid = (lo + hi) // 2` → `lo = mid + 1` or `hi = mid - 1` | E. khba Sleeps |
+| Count whole numbers from L to R (could be empty) | `max(0, R - L + 1)` | E. khba Sleeps |
+| Last item of a list | `f[-1]` | E. khba Sleeps |
+| Stop collecting once you have enough | `if len(ans) == k: return ans` | E. khba Sleeps |
 
 ---
 
@@ -159,6 +163,61 @@ So the code only ever needs to check 16 primes per number.
 - Forgot the `n` line in each test case again, the same mistake as in C!
 
 **🎯 Takeaway:** When the maths isn't obvious, run small experiments and look for a pattern, then ask how big the answer can possibly get. Finding the bound of 53 turned a scary "up to 10^18" problem into checking 16 primes.
+
+---
+
+### E. khba Loves to Sleep! ✅
+
+🔗 [Problem](https://codeforces.com/contest/2167/problem/E)  ·  📄 [My solution](Round%201062%20div.%204/khbasleep.py)  ·  🗓️ 23 Dec 2026  ·  🔍 First binary search problem
+
+**The problem in one line:** Place k teleports on the line from 0 to x so that the closest any friend gets to a teleport is as far as possible, then print the positions.
+
+**💡 Key idea:**
+- Flip the question around: *"If every teleport must be at least **d** away from every friend, how many spots are allowed?"*
+- **As d gets bigger, the number of allowed spots only goes down.** So there's a cut off: below it there are enough spots, above it there aren't.
+- That means I can **binary search on d**, like the guessing game "too high / too low". With x up to 10^9, that's only about 30 guesses instead of a billion.
+- To count spots for one d, sort the friends and look at three areas:
+
+| Area | Allowed spots |
+|:--|:--|
+| Left of the first friend | `0` up to `f[0] - d` |
+| Between neighbours `f[i]` and `f[i+1]` | `f[i] + d` up to `f[i+1] - d` |
+| Right of the last friend | `f[-1] + d` up to `x` |
+
+- Then print positions from those same areas, **stopping at k**, because one area could hold millions of spots.
+- Special case: if even d = 1 doesn't fit, the answer is d = 0, so any k spots work: `0, 1, …, k − 1`.
+
+**🪜 Working it out by hand** (x = 10, one friend at 5):
+
+| d | allowed spots | how many |
+|:-:|:--|:-:|
+| 5 | 0, 10 | 2 |
+| 4 | 0, 1, 9, 10 | 4 |
+| 3 | 0, 1, 2, 8, 9, 10 | 6 |
+
+So k = 2 gives d = 5, k = 3 gives d = 4, and k = 6 gives d = 3.
+
+<details>
+<summary>✏️ My whiteboard sketch</summary>
+<br>
+<img src="Round%201062%20div.%204/sketches/E_khba_sketch.png" alt="Sketch for E. khba Loves to Sleep!" width="450">
+</details>
+
+**🐍 Python I learnt:**
+- The binary search pattern: `lo`, `hi`, `mid`, and keeping `best` whenever `mid` works.
+- `max(0, R - L + 1)` counts the whole numbers from L to R and gives 0 when the range is empty.
+- `f[-1]` is the last item in a list.
+- Returning from inside a loop to stop as soon as I have enough.
+- How the same solution looks in **C++**: types like `long long`, `vector`, `push_back`, `cin >>`, and why `int` would overflow here.
+
+**🐞 Mistakes I made:**
+- Thought k = 2 gave distance 3, until I drew it and saw both teleports can go at the far ends.
+- Mixed up **d** (the distance) and **k** (the number of teleports) while filling in the table.
+- Missed rung 10 when counting the right area, which is the kind of off by one slip `R - L + 1` fixes.
+- Tried to use one single `L` and `R`, when there's a range for every gap.
+- Put the binary search **before** reading the input, and printed the count instead of the positions.
+
+**🎯 Takeaway:** When a problem asks for the **best value**, check whether "does value d work?" is easy to answer and only flips once. If it is, binary search on the answer. This was the hardest problem in the round, and my approach matched the first place finisher's.
 
 ---
 
