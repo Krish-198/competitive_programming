@@ -30,6 +30,7 @@ My solutions to competitive programming problems, plus a log of what I learnt fr
 Comp Programing/
 ├── README.md          ← you are here
 ├── LEARNINGS.md       ← notes and lessons from every problem
+├── template.py        ← starting code I copy for every new problem
 └── Round 1062 div. 4/
     ├── Square.py          ← solution to A
     ├── inputsquare.txt    ← sample input for A
