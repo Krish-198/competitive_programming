@@ -27,6 +27,8 @@ The patterns I've picked up that keep coming back:
 | Count whole numbers from L to R (could be empty) | `max(0, R - L + 1)` | E. khba Sleeps |
 | Last item of a list | `f[-1]` | E. khba Sleeps |
 | Stop collecting once you have enough | `if len(ans) == k: return ans` | E. khba Sleeps |
+| Fast input for every problem | `import sys` then `input = sys.stdin.readline` (my `template.py`) | 944 A. First Sorting |
+| Print two values on one line | `print(a, b)` | 944 A. First Sorting |
 
 ---
 
@@ -218,6 +220,28 @@ So k = 2 gives d = 5, k = 3 gives d = 4, and k = 6 gives d = 3.
 - Put the binary search **before** reading the input, and printed the count instead of the positions.
 
 **🎯 Takeaway:** When a problem asks for the **best value**, check whether "does value d work?" is easy to answer and only flips once. If it is, binary search on the answer. This was the hardest problem in the round, and my approach matched the first place finisher's.
+
+---
+
+## 🟦 Round 944 (Div. 4)
+
+### A. My First Sorting Problem ✅
+
+🔗 [Problem](https://codeforces.com/contest/1971/problem/A)  ·  📄 [My solution](Round%20944%20div.%204/firstsorting.py)  ·  🗓️ 24 Dec 2026  ·  🧩 First problem using my template
+
+**The problem in one line:** Given two numbers x and y, print the smaller one and then the larger one.
+
+**💡 Key idea:** Just `min(x, y)` and `max(x, y)`, printed on one line.
+
+**🐍 Python I learnt:**
+- Starting from `template.py`, so I only had to change the reading line and the answer. Each test case here is **one line with two numbers**, not `n` and then a list.
+- `print(a, b)` prints both values on one line with a space between them.
+- The same solution in **C++**: `cin >> x >> y;` and `cout << l << " " << r << "\n";`, where you add the space and newline yourself.
+
+**🐞 Mistakes I made:**
+- `cd Round 944 div. 4` gave "too many arguments", because the spaces split the folder name. Quotes fix it: `cd "Round 944 div. 4"`.
+
+**🎯 Takeaway:** With the template ready, an easy problem takes a few minutes. It ran in **62 ms**, my fastest yet.
 
 ---
 
