@@ -4,7 +4,7 @@ My solutions to competitive programming problems, plus a log of what I learnt fr
 
 ![Codeforces](https://img.shields.io/badge/Codeforces-KrishSethi-1F8ACB?logo=codeforces&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-![Solved](https://img.shields.io/badge/problems%20solved-6-brightgreen)
+![Solved](https://img.shields.io/badge/problems%20solved-7-brightgreen)
 
 **Codeforces profile:** [KrishSethi](https://codeforces.com/profile/KrishSethi)
 
@@ -20,6 +20,7 @@ My solutions to competitive programming problems, plus a log of what I learnt fr
 | 4 | [D. Yet Another Array Problem](https://codeforces.com/contest/2167/problem/D) | Round 1062 (Div. 4) | Smallest prime that doesn't divide some `a_i`; it's always ≤ 53 | [array.py](Round%201062%20div.%204/array.py) | ✅ Accepted |
 | 5 | [E. khba Loves to Sleep!](https://codeforces.com/contest/2167/problem/E) | Round 1062 (Div. 4) | Binary search on the answer: biggest distance that still fits k teleports | [khbasleep.py](Round%201062%20div.%204/khbasleep.py) | ✅ Accepted |
 | 6 | [A. My First Sorting Problem](https://codeforces.com/contest/1971/problem/A) | Round 944 (Div. 4) | Print `min(x, y)` then `max(x, y)` | [firstsorting.py](Round%20944%20div.%204/firstsorting.py) | ✅ Accepted |
+| 7 | [B. Different String](https://codeforces.com/contest/1971/problem/B) | Round 944 (Div. 4) | All letters same → NO; else sort, and if that gives back `s`, sort in reverse | [differentstring.py](Round%20944%20div.%204/differentstring.py) | ✅ Accepted |
 
 📚 **What I learnt from each problem is in the [Learning Log](LEARNINGS.md).**
 
@@ -45,8 +46,10 @@ Comp Programing/
 │   ├── inputkhbasleep.txt ← sample input for E
 │   └── sketches/          ← my whiteboard drawings
 └── Round 944 div. 4/
-    ├── firstsorting.py         ← solution to A
-    └── inputfirstsorting.txt   ← sample input for A
+    ├── firstsorting.py            ← solution to A
+    ├── inputfirstsorting.txt      ← sample input for A
+    ├── differentstring.py         ← solution to B
+    └── inputdifferentstring.txt   ← sample input for B
 ```
 
 Each contest gets its own folder, and every new solution starts as a copy of `template.py`. Inside it, every problem has a solution file and a text file with the sample input, and my whiteboard sketches go in `sketches/`.

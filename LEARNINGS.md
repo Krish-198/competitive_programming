@@ -245,6 +245,37 @@ So k = 2 gives d = 5, k = 3 gives d = 4, and k = 6 gives d = 3.
 
 ---
 
+### B. Different String ✅
+
+🔗 [Problem](https://codeforces.com/contest/1971/problem/B)  ·  📄 [My solution](Round%20944%20div.%204/differentstring.py)  ·  🗓️ 26 Dec 2026
+
+**The problem in one line:** Rearrange the letters of `s` into a different string, or say NO if that's impossible.
+
+**💡 Key idea:**
+- It's only impossible when **every letter is the same** (`aaaaa`, `d`), because any rearrangement gives back `s`.
+- Otherwise, sort the letters. If sorting changes nothing (`xxxxy`, `co`), sort **in reverse** instead. With two or more different letters, A to Z and Z to A can't both equal `s`, so one of them always works.
+- Any valid answer is accepted, so my output didn't need to match the sample.
+
+| s | sorted | same as s? | answer |
+|:--|:--|:-:|:--|
+| codeforces | ccdeefoors | no | ccdeefoors |
+| xxxxy | xxxxy | yes | reverse → yxxxx |
+| aaaaa | aaaaa | yes, all same | NO |
+
+**🐍 Python I learnt:**
+- `set(s)` keeps only the unique letters, so `len(set(s)) == 1` means every letter is the same.
+- `sorted()` always returns a **list**, even from a string. `"".join(sorted(s))` turns it back into a string.
+- `sorted(s, reverse=True)` sorts from Z to A.
+
+**🐞 Mistakes I made:**
+- Compared `sorted(s)` (a list) with `s` (a string). A list never equals a string, so the check was always False.
+- At first printed NO whenever the sorted string matched `s`. That's wrong for `xxxxy` and `co`, which can still be rearranged. NO is only for "all letters the same".
+- Printed the sorted string in the branch where it was the same as `s`, and dropped the outer `else`, so some strings printed nothing.
+
+**🎯 Takeaway:** Separate the two questions: **is it possible at all?** and **which answer do I print?** Mixing them up caused every bug here.
+
+---
+
 <!-- Template for the next problem:
 
 ### C. Problem Name ✅
