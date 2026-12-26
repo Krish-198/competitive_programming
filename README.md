@@ -24,6 +24,16 @@ My solutions to competitive programming problems, plus a log of what I learnt fr
 
 📚 **What I learnt from each problem is in the [Learning Log](LEARNINGS.md).**
 
+### ⚙️ C++ versions
+
+Some problems also have a C++ file next to the Python one. Each is a **translation of my own Python solution**, with the matching Python line written as a comment beside the C++ code, so I can learn C++ by comparing the two.
+
+| Problem | Python (my solution) | C++ (translated from it) |
+|:--|:-:|:-:|
+| E. khba Loves to Sleep! | [khbasleep.py](Round%201062%20div.%204/khbasleep.py) | [khbasleep.cpp](Round%201062%20div.%204/khbasleep.cpp) |
+| A. My First Sorting Problem | [firstsorting.py](Round%20944%20div.%204/firstsorting.py) | [firstsorting.cpp](Round%20944%20div.%204/firstsorting.cpp) |
+| B. Different String | [differentstring.py](Round%20944%20div.%204/differentstring.py) | [differentstring.cpp](Round%20944%20div.%204/differentstring.cpp) |
+
 ---
 
 ## 📁 How this repo is organised
@@ -43,12 +53,15 @@ Comp Programing/
 │   ├── array.py           ← solution to D
 │   ├── inputarray.txt     ← sample input for D
 │   ├── khbasleep.py       ← solution to E
+│   ├── khbasleep.cpp      ← C++ translation of E
 │   ├── inputkhbasleep.txt ← sample input for E
 │   └── sketches/          ← my whiteboard drawings
 └── Round 944 div. 4/
     ├── firstsorting.py            ← solution to A
+    ├── firstsorting.cpp           ← C++ translation of A
     ├── inputfirstsorting.txt      ← sample input for A
     ├── differentstring.py         ← solution to B
+    ├── differentstring.cpp        ← C++ translation of B
     └── inputdifferentstring.txt   ← sample input for B
 ```
 
@@ -68,6 +81,19 @@ Each contest gets its own folder, and every new solution starts as a copy of `te
 5. Submit on Codeforces using **PyPy 3 (64bit)**.
 
 > The arrow points the way the data flows: `< file` feeds the file **into** the program. Never use `>`, which overwrites the file!
+
+### Running a C++ file
+
+C++ has one extra step: the code must be **compiled** (turned into a program) before it can run.
+
+```bash
+g++ -std=c++17 firstsorting.cpp          # compile: makes a program called a.out
+./a.out < inputfirstsorting.txt          # run it with the sample input
+```
+
+- Compile again every time you change the `.cpp` file, or you'll run the old version.
+- `a.out` is in `.gitignore`, so the compiled program never gets committed.
+- On Codeforces, submit C++ with **GNU G++20** (or the newest G++ option).
 
 ---
 
